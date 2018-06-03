@@ -93,7 +93,7 @@ Spring Security 提供了基于javaEE的企业应有个你软件全面的安全�
 
 一个我么当前配置使用的JSP实现的页面如下：
 	下面这个登陆页是我们的当前配置，如果不符合我们的要求我们可以很容易的更新我们的配置。
-<pre><code>
+<code>
 <c:url value="/login" var="loginUrl"/>
 <form action="${loginUrl}" method="post">       
 	<c:if test="${param.error != null}">        
@@ -119,7 +119,7 @@ Spring Security 提供了基于javaEE的企业应有个你软件全面的安全�
 		value="${_csrf.token}"/>
 	<button type="submit" class="btn">Log in</button>
 </form>
-</code></pre>
+</code>
 	* 一个POST请求到/login用来验证用户
 * 	如果参数有error, 验证尝试失败
 * 	如果请求蚕食logout存在则登出
