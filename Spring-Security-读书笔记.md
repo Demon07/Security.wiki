@@ -78,7 +78,7 @@ Spring Security 提供了基于javaEE的企业应有个你软件全面的安全�
 
 自动生成的登录页面可以方便应用的快速启动和运行，大多数应用程序都需要提供自己的登录页面。要做到这一点，我们可以更新我们的配置，如下所示：
 
-protected void configure(HttpSecurity http) throws Exception {
+`protected void configure(HttpSecurity http) throws Exception {
 	http
 		.authorizeRequests()
 			.anyRequest().authenticated()
@@ -86,7 +86,7 @@ protected void configure(HttpSecurity http) throws Exception {
 		.formLogin()
 			.loginPage("/login") 
 			.permitAll();        
-}
+}`
 
 	指定登录页的路径
 	我们必须允许所有用户访问我们的登录页（例如为验证的用户），这个formLogin().permitAll()方法允许基于表单登录的所有的URL的所有用户的访问。
