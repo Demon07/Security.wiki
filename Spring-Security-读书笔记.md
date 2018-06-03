@@ -78,22 +78,22 @@ Spring Security 提供了基于javaEE的企业应有个你软件全面的安全�
 
 自动生成的登录页面可以方便应用的快速启动和运行，大多数应用程序都需要提供自己的登录页面。要做到这一点，我们可以更新我们的配置，如下所示：
 
-`protected void configure(HttpSecurity http) throws Exception {
-	http
-		.authorizeRequests()
-			.anyRequest().authenticated()
-			.and()
-		.formLogin()
-			.loginPage("/login") 
-			.permitAll();        
-}`
+ <pre><code>protected void configure(HttpSecurity http) throws Exception {
+ 	http
+	        .authorizeRequests()
+ 			.anyRequest().authenticated()
+ 			.and()
+ 		.formLogin()
+ 			.loginPage("/login") 
+ 			.permitAll();        
+ }</code></pre>
 
 	指定登录页的路径
 	我们必须允许所有用户访问我们的登录页（例如为验证的用户），这个formLogin().permitAll()方法允许基于表单登录的所有的URL的所有用户的访问。
 
 一个我么当前配置使用的JSP实现的页面如下：
 	下面这个登陆页是我们的当前配置，如果不符合我们的要求我们可以很容易的更新我们的配置。
-
+<pre><code>
 <c:url value="/login" var="loginUrl"/>
 <form action="${loginUrl}" method="post">       
 	<c:if test="${param.error != null}">        
@@ -119,7 +119,7 @@ Spring Security 提供了基于javaEE的企业应有个你软件全面的安全�
 		value="${_csrf.token}"/>
 	<button type="submit" class="btn">Log in</button>
 </form>
-
+</code></pre>
 	* 一个POST请求到/login用来验证用户
 * 	如果参数有error, 验证尝试失败
 * 	如果请求蚕食logout存在则登出
@@ -129,7 +129,7 @@ Spring Security 提供了基于javaEE的企业应有个你软件全面的安全�
 # 验证请求
 
 我们的例子中要求用户进行身份验证并且在我们应用程序的每个URL这样做。我么你可以通过给http.authorizeRequests()添加多个子节点来指定多个定制需求到我们的URL。例如：
-
+<pre><code>
 protected void configure(HttpSecurity http) throws Exception {
 	http
 		.authorizeRequests()                                                                
@@ -141,7 +141,7 @@ protected void configure(HttpSecurity http) throws Exception {
 		// ...
 		.formLogin();
 }
-
+</code></pre>
 	* http.authorizeRequests()方法有多个子节点，每个macher按照他们的声明顺序执行。
 * 	我们指定任何用户都可以通过访问的多个URL模式。任何用户都可以访问URL以"/resources/", equals "/signup", 或者 "/about"开头的URL。
 * 	以 "/admin/" 开头的URL只能由拥有 "ROLE_ADMIN"角色的用户访问。请注意我们使用 hasRole 方法，没有使用 "ROLE_" 前缀.
@@ -161,7 +161,7 @@ protected void configure(HttpSecurity http) throws Exception {
     跳转到 /login?logout
 
 和登录功能类似，你也有不同的选项来定制你的注销功能：
-
+<pre><code>
 protected void configure(HttpSecurity http) throws Exception {
 	http
 		.logout()                                                                
@@ -174,6 +174,7 @@ protected void configure(HttpSecurity http) throws Exception {
 			.and()
 		...
 }
+</code></pre>
 	* 提供注销支持，使用WebSecurityConfigurerAdapter会自动被应用。
 * 	设置触发注销操作的URL (默认是/logout). 如果CSRF内启用（默认是启用的）的话这个请求的方式被限定为POST。 请查阅相关信息 JavaDoc相关信息.
 * 	注销之后跳转的URL。默认是/login?logout。具体查看 the JavaDoc文档.
